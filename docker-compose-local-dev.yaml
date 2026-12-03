@@ -193,7 +193,7 @@ services:
   kafka-ui:
     # The real registry URL is:
     # - KAFKA_CLUSTERS_0_SCHEMAREGISTRY=http://apicurio-registry-v3:8080/apis/ccompat/v7
-    # But we can't use that because we need the X-Registry_GrupID to make it work.
+    # But we can't use that because we need the X-Registry_GroupID to make it work.
     # This does mean that we have hard coded the Apicurio group now.
     # This is the only way to make it work because the API is compatible with Confluent
     #image: provectuslabs/kafka-ui:latest
@@ -257,6 +257,30 @@ services:
     networks:
       - local-dev
 
+  #Keycloak 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.0
+    container_name: keycloak
+    command: start-dev
+    depends_on:
+      - postgres-local
+    environment:
+###      KC_HOSTNAME_URL: "http://terrys-m3-macbook-pro:8180"
+      KC_HOSTNAME: "http://host.docker.internal:8180"
+      KC_HOSTNAME_STRICT: "false"
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres-local:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: passw0rd!
+
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: passw0rd!
+      KC_HTTP_ENABLED: "true"
+    ports:
+      - "8180:8080"
+    networks:
+      - local-dev
+
   # Postgres
   postgres-local:
     image: postgres:18
@@ -292,6 +316,7 @@ services:
   dynamodb-local:
     image: amazon/dynamodb-local:3.3.0
     container_name: dynamodb-local
+    restart: unless-stopped
     ports:
       - "8000:8000"
     working_dir: /home/dynamodblocal  
@@ -308,6 +333,7 @@ services:
   local-stack:
     image: gresau/localstack-persist:4.14.0
     container_name: local-stack
+    restart: unless-stopped
     ports:
       - "4566:4566"
     environment:
@@ -322,28 +348,12 @@ services:
       - local-dev
 
 
-  # local-stack:
-  #   image: localstack/localstack:2026.08.3
-  #   container_name: local-stack
-  #   ports:
-  #     - "4566:4566"
-  #   environment:
-  #     LOCALSTACK_AUTH_TOKEN: ls-gAxIdiyA-jeQa-1752-TUFA-zAGAQIwu2e8a
-  #     SERVICES: apigateway,events,iam,lambda,s3,secretsmanager,sqs,sts
-  #     DOCKER_HOST: unix:///var/run/docker.sock
-  #     LAMBDA_DOCKER_NETWORK: local-dev
-  #     LAMBDA_RUNTIME_ENVIRONMENT_TIMEOUT: "120"
-  #   volumes:
-  #     - /var/run/docker.sock:/var/run/docker.sock
-  #   networks:
-  #     - local-dev
-
-
 
   # Gitea
   # Deploy with:
   # docker compose -f docker-compose-local-dev.yaml build --no-cache gitea
   # docker compose -f docker-compose-local-dev.yaml up -d gitea
+  # This probably wasn't necessary.  It didn't fix the problem.
   gitea:
     build:
       context: .
