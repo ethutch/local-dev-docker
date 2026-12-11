@@ -15,7 +15,7 @@ scrape_configs:
     static_configs:
       # THIS IS THE CLUSTER IP OF THE MICROSERVICE kubectl get svc
       # IF THE SERVICE IS DELETED AND RECREATED THIS MAY CHANGE
-      - targets: ['10.98.129.85:8080']
+      - targets: ['10.103.201.4:8080']
         labels:
           application: 'northwind-api'
 
