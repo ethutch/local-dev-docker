@@ -443,7 +443,8 @@ resources and could even start a second DynamoDB missing support for any persist
 
 The selected `gresau/localstack-persist` image is a persistence-enabled community fork. It's suitability will slowly age away as new AWS services come online.
 
-**The recommended migration path is towards AWS SAM (Serverless Application Model) as that product reaches parity**
+**The recommended migration path is towards AWS SAM (Serverless Application Model).  The counterpoint being with LocalStack it is possible to develop 
+and test the actual terraform (open tofu) Infrastructure as Code whereas SAM configuration buildout is fundumentally different.**
 
 ---
 
