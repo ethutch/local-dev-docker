@@ -691,7 +691,7 @@ To import a community dashboard:
 |---|---:|---|
 | Node Exporter | 1860 | CPU, memory, disk I/O, network throughput |
 | PostgreSQL Exporter | 9628 | Connections, transactions, lock waits, cache hit ratio |
-| MongoDB Exporter | 2583 | Operations, memory, connections, replication metrics |
+| MongoDB Exporter | 21506 | Operations, memory, connections, replication metrics |
 | Kafka Exporter | 7589 | Consumer lag, topic messages, partition offsets |
 | Prometheus | 3662 | Scrape duration, ingestion rate, TSDB metrics |
 
